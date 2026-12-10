@@ -1,0 +1,50 @@
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="<%= site.name %> — home">
+      <%- include('icon', { name: 'logo', cls: 'brand-logo' }) %>
+      <span class="brand-name"><%= site.name %></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        <% site.nav.forEach(item => { %>
+          <li><a href="<%= item.href %>" <% if (isActive(item.href)) { %>aria-current="page"<% } %>><%= item.label %></a></li>
+        <% }) %>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
+        <%- include('icon', { name: 'moon', cls: 'icon-moon' }) %>
+        <%- include('icon', { name: 'sun', cls: 'icon-sun' }) %>
+      </button>
+      <% if (site.resumeUrl) { %>
+        <a class="btn btn-ghost btn-sm hide-sm" href="<%= site.resumeUrl %>" target="_blank" rel="noopener">Resume</a>
+      <% } %>
+      <a class="btn btn-primary btn-sm hide-sm" href="/#contact">Let's talk <%- include('icon', { name: 'arrow-right' }) %></a>
+      <button class="icon-btn menu-toggle" type="button" data-menu-open aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <%- include('icon', { name: 'menu' }) %>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" data-menu hidden>
+  <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="mobile-menu-top">
+      <a class="brand" href="/">
+        <%- include('icon', { name: 'logo', cls: 'brand-logo' }) %>
+        <span class="brand-name"><%= site.name %></span>
+      </a>
+      <button class="icon-btn" type="button" data-menu-close aria-label="Close menu"><%- include('icon', { name: 'close' }) %></button>
+    </div>
+    <p class="mobile-menu-intro">Hi, I'm Naeem — <%= site.role %>.</p>
+    <ul class="mobile-menu-links">
+      <% site.nav.forEach(item => { %>
+        <li><a href="<%= item.href %>" <% if (isActive(item.href)) { %>aria-current="page"<% } %>><%= item.label %></a></li>
+      <% }) %>
+    </ul>
+    <a class="btn btn-primary btn-block" href="/#contact">Let's talk <%- include('icon', { name: 'arrow-right' }) %></a>
+    <%- include('socials') %>
+  </div>
+</div>

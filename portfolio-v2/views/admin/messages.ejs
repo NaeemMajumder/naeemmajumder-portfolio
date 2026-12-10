@@ -1,0 +1,47 @@
+<% layout('/layouts/admin') %>
+<%
+  const fmt = (d) => d ? new Date(d).toLocaleString('en-GB', { timeZone: 'Asia/Dhaka', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Old message';
+%>
+
+<div class="admin-top">
+  <div>
+    <h1 class="h2">Messages</h1>
+    <p class="muted"><%= total %> total · <%= unread %> unread</p>
+  </div>
+  <div class="tabs">
+    <a href="/admin" <% if (show !== 'unread') { %>aria-current="page"<% } %>>All</a>
+    <a href="/admin?show=unread" <% if (show === 'unread') { %>aria-current="page"<% } %>>Unread</a>
+  </div>
+</div>
+
+<% if (!messages.length) { %>
+  <div class="empty">
+    <%- include('../partials/icon', { name: 'inbox' }) %>
+    <p>No messages here yet.</p>
+  </div>
+<% } %>
+
+<div class="msg-list">
+  <% messages.forEach(m => { const phone = m.phone || (m.number ? '0' + m.number : ''); %>
+    <article class="msg <%= m.read ? '' : 'msg-unread' %>">
+      <header class="msg-head">
+        <div>
+          <h2 class="msg-subject"><%= m.subject %></h2>
+          <p class="msg-from"><strong><%= m.name %></strong> · <a href="mailto:<%= m.email %>"><%= m.email %></a><% if (phone) { %> · <a href="tel:<%= phone %>"><%= phone %></a><% } %></p>
+        </div>
+        <time class="muted" datetime="<%= m.createdAt ? new Date(m.createdAt).toISOString() : '' %>"><%= fmt(m.createdAt) %></time>
+      </header>
+      <p class="msg-text"><%= m.message %></p>
+      <div class="msg-actions">
+        <form method="POST" action="/admin/messages/<%= m._id %>/read">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="btn btn-ghost btn-sm" type="submit"><%= m.read ? 'Mark unread' : 'Mark read' %></button>
+        </form>
+        <form method="POST" action="/admin/messages/<%= m._id %>/delete" data-confirm="Delete this message? This cannot be undone.">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="btn btn-danger btn-sm" type="submit"><%- include('../partials/icon', { name: 'trash' }) %> Delete</button>
+        </form>
+      </div>
+    </article>
+  <% }) %>
+</div>

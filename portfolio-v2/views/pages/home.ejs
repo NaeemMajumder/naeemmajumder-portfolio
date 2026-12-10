@@ -1,0 +1,159 @@
+<% layout('/layouts/main') %>
+
+<!-- Hero: same idea as the old site -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-stage">
+    <p class="hero-hello">👋 my name is <strong><%= site.name %></strong> &amp; I am a</p>
+    <div class="hero-art">
+      <h1 class="hero-title" id="hero-title">
+        <span class="sr-only"><%= site.name %>, </span>
+        <span class="hero-word hero-solid">Website</span>
+        <span class="hero-word hero-outline">Developer</span>
+      </h1>
+      <img class="hero-photo" src="/images/photos/hero-1100.webp"
+           srcset="/images/photos/hero-600.webp 600w, /images/photos/hero-1100.webp 1100w"
+           sizes="(max-width: 700px) 90vw, 560px"
+           width="1100" height="1206" fetchpriority="high" decoding="async"
+           alt="Portrait of <%= site.name %>">
+    </div>
+    <p class="hero-place">based in <%= site.location %> ❤️</p>
+  </div>
+</section>
+
+<!-- Tech strip (like the press-logo strip) -->
+<section class="strip" aria-label="Tools I use">
+  <div class="marquee">
+    <% [0, 1].forEach(copy => { %>
+      <ul class="marquee-track" <% if (copy) { %>aria-hidden="true"<% } %>>
+        <% site.stack.forEach(t => { %>
+          <li><img src="/images/skills/<%= t.icon %>.webp" alt="" width="28" height="28" loading="lazy"><span><%= t.name %></span></li>
+        <% }) %>
+      </ul>
+    <% }) %>
+  </div>
+</section>
+
+<!-- Intro + stats -->
+<section class="section" aria-labelledby="intro-title">
+  <div class="container intro-grid">
+    <div class="reveal">
+      <p class="eyebrow"><%= site.intro.eyebrow %></p>
+      <h2 class="h2" id="intro-title"><%= site.intro.title %></h2>
+    </div>
+    <div class="reveal">
+      <p class="lead"><%= site.intro.text %></p>
+      <a class="btn btn-ghost" href="/about">More about me <%- include('../partials/icon', { name: 'arrow-right' }) %></a>
+    </div>
+  </div>
+  <div class="container">
+    <dl class="stats">
+      <% site.stats.forEach(s => { %>
+        <div class="stat neu reveal">
+          <dt class="stat-label"><%= s.label %></dt>
+          <dd class="stat-value"><%= s.value %><span><%= s.suffix %></span></dd>
+        </div>
+      <% }) %>
+    </dl>
+  </div>
+</section>
+
+<!-- What I do -->
+<section class="section" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-head section-head-center reveal">
+      <p class="eyebrow">My services</p>
+      <h2 class="h2" id="services-title">What I do</h2>
+    </div>
+    <ol class="service-list">
+      <% const serviceIcons = ['laptop-code', 'database', 'figma']; %>
+      <% site.services.forEach((s, i) => { %>
+        <li class="service neu neu-hover reveal">
+          <span class="service-num">0<%= i + 1 %></span>
+          <span class="service-icon"><%- include('../partials/icon', { name: serviceIcons[i] }) %></span>
+          <h3 class="h3"><%= s.title %></h3>
+          <p><%= s.text %></p>
+          <ul class="tags"><% s.tags.forEach(t => { %><li><%= t %></li><% }) %></ul>
+          <span class="service-arrow"><%- include('../partials/icon', { name: 'arrow-right' }) %></span>
+        </li>
+      <% }) %>
+    </ol>
+  </div>
+</section>
+
+<!-- Selected work -->
+<section class="section" aria-labelledby="work-title">
+  <div class="container">
+    <div class="section-head section-head-row reveal">
+      <div>
+        <p class="eyebrow">Recent work</p>
+        <h2 class="h2" id="work-title">Selected projects</h2>
+      </div>
+      <a class="btn btn-ghost" href="/projects">All projects <%- include('../partials/icon', { name: 'arrow-right' }) %></a>
+    </div>
+    <div class="project-grid">
+      <% current.forEach(project => { %><%- include('../partials/project-card', { project }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Hackathon highlight -->
+<% if (hackathon) { %>
+<section class="section" aria-labelledby="hack-title">
+  <div class="container"><div class="hack neu">
+    <div class="hack-text reveal">
+      <p class="eyebrow"><%- include('../partials/icon', { name: 'trophy' }) %> Hackathon project</p>
+      <h2 class="h2" id="hack-title"><%= hackathon.title %></h2>
+      <p class="lead"><%= hackathon.description %></p>
+      <ul class="tags"><% hackathon.stack.forEach(t => { %><li><%= t %></li><% }) %></ul>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/projects/<%= hackathon.slug %>">Read the case study <%- include('../partials/icon', { name: 'arrow-right' }) %></a>
+        <a class="btn btn-ghost" href="<%= hackathon.link %>" target="_blank" rel="noopener">Live site <%- include('../partials/icon', { name: 'external' }) %></a>
+      </div>
+    </div>
+    <a class="hack-media reveal" href="/projects/<%= hackathon.slug %>" tabindex="-1" aria-hidden="true">
+      <img src="/images/projects/<%= hackathon.image %>-640.webp"
+           srcset="/images/projects/<%= hackathon.image %>-640.webp 640w, /images/projects/<%= hackathon.image %>-1200.webp 1200w"
+           sizes="(max-width: 900px) 92vw, 600px" width="640" height="360" loading="lazy" decoding="async" alt="">
+    </a>
+  </div></div>
+</section>
+<% } %>
+
+<!-- How I work -->
+<section class="section" aria-labelledby="process-title">
+  <div class="container">
+    <div class="section-head section-head-center reveal">
+      <p class="eyebrow">How I work</p>
+      <h2 class="h2" id="process-title">From first call to live site</h2>
+    </div>
+    <ol class="process">
+      <% site.process.forEach((p, i) => { %>
+        <li class="process-step neu neu-hover reveal">
+          <span class="process-num">0<%= i + 1 %></span>
+          <h3 class="h3"><%= p.title %></h3>
+          <p><%= p.text %></p>
+        </li>
+      <% }) %>
+    </ol>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" aria-labelledby="faq-title">
+  <div class="container faq-grid">
+    <div class="section-head reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="h2" id="faq-title">Questions people ask</h2>
+    </div>
+    <div class="faq">
+      <% site.faq.forEach((f, i) => { %>
+        <details class="faq-item reveal" <% if (i === 0) { %>open<% } %>>
+          <summary><%= f.q %></summary>
+          <p><%= f.a %></p>
+        </details>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/contact') %>

@@ -1,0 +1,51 @@
+<%
+  const pageTitle = title ? `${title} | ${site.name}` : `${site.name} — ${site.role}`;
+  const canonical = siteUrl + (currentPath === '/' ? '/' : currentPath);
+%>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= pageTitle %></title>
+<meta name="description" content="<%= metaDescription %>">
+<link rel="canonical" href="<%= canonical %>">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181C" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="<%= pageTitle %>">
+<meta property="og:description" content="<%= metaDescription %>">
+<meta property="og:url" content="<%= canonical %>">
+<meta property="og:image" content="<%= siteUrl + ogImage %>">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/images/brand/favicon.ico" sizes="32x32">
+<link rel="icon" href="/images/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<% if (currentPath === '/') { %>
+<link rel="preload" as="image" type="image/webp" href="/images/photos/hero-1100.webp" imagesrcset="/images/photos/hero-600.webp 600w, /images/photos/hero-1100.webp 1100w" imagesizes="(max-width: 700px) 90vw, 560px" fetchpriority="high">
+<% } %>
+<link rel="stylesheet" href="<%= asset('css/main.css') %>">
+
+<%# Runs before the page paints, so there is no flash of the wrong theme %>
+<script nonce="<%= nonce %>">
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+    document.documentElement.classList.add('js');
+  })();
+</script>
+
+<% if (currentPath === '/') { %>
+<script type="application/ld+json" nonce="<%= nonce %>"><%- JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'Person', name: site.name, jobTitle: site.role,
+  url: siteUrl, image: siteUrl + '/images/photos/hero-1100.webp',
+  address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
+  sameAs: site.socials.map(s => s.url)
+}).replace(/</g, '\\u003c') %></script>
+<% } %>

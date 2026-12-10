@@ -1,0 +1,56 @@
+<% layout('/layouts/main') %>
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/projects">Projects</a> <span aria-hidden="true">/</span> <span aria-current="page"><%= project.title %></span>
+    </nav>
+    <p class="eyebrow"><%= project.type %></p>
+    <h1 class="h1"><%= project.title %></h1>
+    <p class="lead page-lead"><%= project.summary %></p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="<%= project.link %>" target="_blank" rel="noopener">Visit live site <%- include('../partials/icon', { name: 'external' }) %></a>
+      <% if (project.linkNote) { %><span class="note"><%= project.linkNote %></span><% } %>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <figure class="shot neu">
+      <div class="shot-frame"><img src="/images/projects/<%= project.image %>-1200.webp"
+           srcset="/images/projects/<%= project.image %>-640.webp 640w, /images/projects/<%= project.image %>-1200.webp 1200w"
+           sizes="(max-width: 1200px) 94vw, 1120px" width="1200" height="750" decoding="async"
+           alt="Home page of the <%= project.title %> website"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container case-grid">
+    <div>
+      <h2 class="h2 h2-sm">Overview</h2>
+      <p class="lead"><%= project.description %></p>
+      <h2 class="h2 h2-sm">Key features</h2>
+      <ul class="check-list">
+        <% project.features.forEach(f => { %><li><%- include('../partials/icon', { name: 'check' }) %><%= f %></li><% }) %>
+      </ul>
+    </div>
+    <aside class="case-aside neu">
+      <h2 class="aside-title">Built with</h2>
+      <ul class="tags"><% project.stack.forEach(t => { %><li><%= t %></li><% }) %></ul>
+      <h2 class="aside-title">Live site</h2>
+      <a class="link-arrow" href="<%= project.link %>" target="_blank" rel="noopener"><%= project.link.replace(/^https?:\/\//, '').replace(/\/$/, '') %> <%- include('../partials/icon', { name: 'external' }) %></a>
+    </aside>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container next-project">
+    <a class="link-arrow" href="/projects"><%- include('../partials/icon', { name: 'arrow-left' }) %> All projects</a>
+    <a class="next-link neu neu-hover" href="/projects/<%= next.slug %>">
+      <span>Next project</span>
+      <strong><%= next.title %> <%- include('../partials/icon', { name: 'arrow-right' }) %></strong>
+    </a>
+  </div>
+</section>

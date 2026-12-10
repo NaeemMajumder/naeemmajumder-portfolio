@@ -1,0 +1,96 @@
+<% layout('/layouts/main') %>
+
+<section class="page-hero">
+  <div class="container about-hero">
+    <div class="about-photo neu">
+      <img src="/images/photos/hero-600.webp" srcset="/images/photos/hero-600.webp 600w, /images/photos/hero-1100.webp 1100w"
+           sizes="(max-width: 700px) 70vw, 360px" width="600" height="658" alt="Portrait of <%= site.name %>">
+    </div>
+    <div>
+      <p class="eyebrow">About me</p>
+      <h1 class="h1"><%= site.name %></h1>
+      <p class="about-role"><%= site.role %></p>
+      <p class="lead">I'm a developer from <%= site.location %> who likes building things that real businesses use every day. At Oxivos I lead client projects from the first call to launch, and at Pixel & Code I work on the back end: APIs, databases and integrations.</p>
+      <p class="lead">I care about clean code, fast pages and clear communication. Most of my work is in the MERN stack, Next.js and TypeScript, and I'm finishing my BSc in Computer Science & Engineering at AIUB.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/#contact">Let's talk <%- include('../partials/icon', { name: 'arrow-right' }) %></a>
+        <a class="btn btn-ghost" href="/projects">See my work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="exp-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Experience</p>
+      <h2 class="h2" id="exp-title">Where I work</h2>
+    </div>
+    <div class="exp-list">
+      <% site.experience.forEach(x => { %>
+        <article class="exp neu neu-hover reveal">
+          <div class="exp-meta">
+            <p class="exp-period"><%= x.period %></p>
+            <h3 class="h3"><%= x.company %></h3>
+            <p class="exp-role"><%= x.role %></p>
+          </div>
+          <div class="exp-body">
+            <p><%= x.text %></p>
+            <ul class="check-list">
+              <% x.points.forEach(p => { %><li><%- include('../partials/icon', { name: 'check' }) %><%= p %></li><% }) %>
+            </ul>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="edu-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Education</p>
+      <h2 class="h2" id="edu-title">Where I studied</h2>
+    </div>
+    <div class="edu-list">
+      <% site.education.forEach(ed => { %>
+        <article class="edu neu neu-hover reveal">
+          <img class="edu-logo" src="<%= ed.logo %>" width="72" height="72" loading="lazy" alt="<%= ed.school %> logo">
+          <div class="edu-body">
+            <p class="exp-period"><%= ed.period %></p>
+            <h3 class="h3"><%= ed.degree %></h3>
+            <p class="edu-school"><%= ed.school %></p>
+          </div>
+          <a class="edu-link" href="<%= ed.url %>" target="_blank" rel="noopener">Visit website <%- include('../partials/icon', { name: 'external' }) %></a>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="skills-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Skills</p>
+      <h2 class="h2" id="skills-title">Tools I use</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skills-box neu reveal">
+        <h3 class="h3">Primary</h3>
+        <ul class="chips"><% site.skills.primary.forEach(s => { %><li><%= s %></li><% }) %></ul>
+      </div>
+      <div class="skills-box neu reveal">
+        <h3 class="h3">Also comfortable with</h3>
+        <ul class="chips chips-muted"><% site.skills.secondary.forEach(s => { %><li><%= s %></li><% }) %></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container"><div class="cta neu">
+    <h2 class="h2">Have a project in mind?</h2>
+    <p class="lead">Tell me what you need and I'll reply with the next steps.</p>
+    <a class="btn btn-primary" href="/#contact">Get in touch <%- include('../partials/icon', { name: 'arrow-right' }) %></a>
+  </div></div>
+</section>

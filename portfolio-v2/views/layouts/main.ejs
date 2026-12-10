@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <%- include('../partials/header') %>
+  <main id="main">
+    <%- body %>
+  </main>
+  <%- include('../partials/footer') %>
+  <%- include('../partials/to-top') %>
+  <script src="<%= asset('js/main.js') %>" defer></script>
+</body>
+</html>

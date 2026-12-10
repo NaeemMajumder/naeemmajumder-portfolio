@@ -1,0 +1,18 @@
+<% layout('/layouts/admin') %>
+
+<div class="login-card neu">
+  <h1 class="h2">Log in</h1>
+  <p class="muted">Admin area for contact messages.</p>
+  <form method="POST" action="/admin/login" class="stack-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" required maxlength="60" autofocus placeholder="Your admin username">
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="200" placeholder="••••••••••">
+    </div>
+    <button class="btn btn-primary btn-block" type="submit">Log in</button>
+  </form>
+</div>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="container header-inner">
+      <a class="brand" href="/admin">
+        <%- include('../partials/icon', { name: 'logo', cls: 'brand-logo' }) %>
+        <span class="brand-name">Admin</span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
+          <%- include('../partials/icon', { name: 'moon', cls: 'icon-moon' }) %>
+          <%- include('../partials/icon', { name: 'sun', cls: 'icon-sun' }) %>
+        </button>
+        <a class="btn btn-ghost btn-sm" href="/" target="_blank" rel="noopener">View site</a>
+        <% if (admin) { %>
+          <form method="POST" action="/admin/logout">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button class="btn btn-ghost btn-sm" type="submit"><%- include('../partials/icon', { name: 'logout' }) %> Log out</button>
+          </form>
+        <% } %>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="admin-main">
+    <div class="container">
+      <% if (flash) { %>
+        <div class="notice notice-<%= flash.type === 'success' ? 'success' : 'error' %>" role="status"><%= flash.text %></div>
+      <% } %>
+      <%- body %>
+    </div>
+  </main>
+  <%- include('../partials/to-top') %>
+  <script src="<%= asset('js/main.js') %>" defer></script>
+</body>
+</html>

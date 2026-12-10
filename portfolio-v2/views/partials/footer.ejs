@@ -1,0 +1,32 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/">
+        <%- include('icon', { name: 'logo', cls: 'brand-logo' }) %>
+        <span class="brand-name"><%= site.name %></span>
+      </a>
+      <p><%= site.role %>, based in <%= site.location %>. I plan, build and ship websites and business systems.</p>
+      <%- include('socials') %>
+    </div>
+
+    <div>
+      <h2 class="footer-title">Pages</h2>
+      <ul class="footer-links">
+        <% site.nav.forEach(item => { %><li><a href="<%= item.href %>"><%= item.label %></a></li><% }) %>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer-title">Contact</h2>
+      <ul class="footer-links">
+        <li><a href="tel:<%= site.phone %>"><%- include('icon', { name: 'phone' }) %> <%= site.phone %></a></li>
+        <li><a href="mailto:<%= site.email %>"><%- include('icon', { name: 'mail' }) %> <%= site.email %></a></li>
+        <li><span><%- include('icon', { name: 'pin' }) %> <%= site.location %></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© <%= year %> <%= site.name %>. All rights reserved.</p>
+  </div>
+</footer>

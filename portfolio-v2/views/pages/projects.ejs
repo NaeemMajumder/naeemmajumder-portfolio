@@ -1,0 +1,57 @@
+<% layout('/layouts/main') %>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Projects</p>
+    <h1 class="h1">Work I've built</h1>
+    <p class="lead page-lead">E-commerce stores, marketplaces, real estate platforms and the systems behind them. Recent work first.</p>
+  </div>
+</section>
+
+<section class="section section-tight" aria-labelledby="current-title">
+  <div class="container">
+    <h2 class="h2 h2-sm" id="current-title">Recent projects</h2>
+    <div class="project-grid">
+      <% current.forEach(project => { %><%- include('../partials/project-card', { project }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<% if (hackathon.length) { %>
+<section class="section section-tight" aria-labelledby="hack-list-title">
+  <div class="container">
+    <h2 class="h2 h2-sm" id="hack-list-title"><%- include('../partials/icon', { name: 'trophy' }) %> Hackathon</h2>
+    <div class="project-grid">
+      <% hackathon.forEach(project => { %><%- include('../partials/project-card', { project }) %><% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (earlier.length) { %>
+<section class="section section-tight" aria-labelledby="earlier-title">
+  <div class="container">
+    <h2 class="h2 h2-sm" id="earlier-title">Earlier projects</h2>
+    <ul class="earlier-list">
+      <% earlier.forEach(p => { %>
+        <li class="earlier neu neu-hover reveal">
+          <img src="/images/projects/<%= p.image %>-640.webp" width="160" height="84" loading="lazy" alt="">
+          <div class="earlier-body">
+            <h3 class="h3"><a href="/projects/<%= p.slug %>"><%= p.title %></a></h3>
+            <p><%= p.summary %></p>
+          </div>
+          <a class="link-muted" href="<%= p.link %>" target="_blank" rel="noopener">Live site <%- include('../partials/icon', { name: 'external' }) %></a>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+<% } %>
+
+<section class="section">
+  <div class="container"><div class="cta neu">
+    <h2 class="h2">Want something like this?</h2>
+    <p class="lead">Tell me about your business and I'll suggest what to build.</p>
+    <a class="btn btn-primary" href="/#contact">Get in touch <%- include('../partials/icon', { name: 'arrow-right' }) %></a>
+  </div></div>
+</section>

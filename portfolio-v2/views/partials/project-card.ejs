@@ -1,0 +1,21 @@
+<article class="project-card neu neu-hover reveal">
+  <a class="project-media" href="/projects/<%= project.slug %>" tabindex="-1" aria-hidden="true">
+    <img src="/images/projects/<%= project.image %>-640.webp"
+         srcset="/images/projects/<%= project.image %>-640.webp 640w, /images/projects/<%= project.image %>-1200.webp 1200w"
+         sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 400px"
+         width="640" height="400" loading="lazy" decoding="async"
+         alt="Screenshot of the <%= project.title %> website">
+  </a>
+  <div class="project-body">
+    <p class="project-type"><%= project.type %></p>
+    <h3 class="project-title"><a href="/projects/<%= project.slug %>"><%= project.title %></a></h3>
+    <p class="project-summary"><%= project.summary %></p>
+    <ul class="tags">
+      <% project.stack.slice(0, 4).forEach(t => { %><li><%= t %></li><% }) %>
+    </ul>
+    <div class="project-links">
+      <a class="link-arrow" href="/projects/<%= project.slug %>">Case study <%- include('icon', { name: 'arrow-right' }) %></a>
+      <a class="link-muted" href="<%= project.link %>" target="_blank" rel="noopener">Live site <%- include('icon', { name: 'external' }) %></a>
+    </div>
+  </div>
+</article>

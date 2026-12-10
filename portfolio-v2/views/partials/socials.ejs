@@ -1,0 +1,9 @@
+<ul class="socials" aria-label="Social links">
+  <% site.socials.forEach(s => { %>
+    <li>
+      <a class="social-link" href="<%= s.url %>" target="_blank" rel="noopener" aria-label="<%= s.name %>">
+        <%- include('icon', { name: s.icon }) %>
+      </a>
+    </li>
+  <% }) %>
+</ul>

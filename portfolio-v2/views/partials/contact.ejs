@@ -1,0 +1,71 @@
+<%
+  const v = (form && form.values) || {};
+  const e = (form && form.errors) || {};
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const err = (k) => e[k] ? `<p class="field-error" id="${k}-error">${esc(e[k])}</p>` : '';
+  const aria = (k) => e[k] ? `aria-invalid="true" aria-describedby="${k}-error"` : '';
+%>
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="container contact-grid">
+    <div class="contact-intro neu reveal">
+      <p class="eyebrow">Let's talk about your idea</p>
+      <h2 class="h2" id="contact-title">Let's start a conversation</h2>
+      <p class="lead">Need a website, an online store or a custom system for your business? Tell me about it and I'll reply with the next steps.</p>
+
+      <ul class="contact-list">
+        <li><span class="icon-wrap"><%- include('icon', { name: 'phone' }) %></span><a href="tel:<%= site.phone %>"><%= site.phone %></a></li>
+        <li><span class="icon-wrap"><%- include('icon', { name: 'mail' }) %></span><a href="mailto:<%= site.email %>"><%= site.email %></a></li>
+        <li><span class="icon-wrap"><%- include('icon', { name: 'pin' }) %></span><span><%= site.location %></span></li>
+      </ul>
+      <%- include('socials') %>
+    </div>
+
+    <div class="contact-card neu reveal">
+      <% if (form && form.sent) { %>
+        <div class="notice notice-success" role="status">
+          <%- include('icon', { name: 'check' }) %>
+          <div><strong>Message sent.</strong> Thank you. I'll get back to you soon.</div>
+        </div>
+      <% } %>
+      <% if (form && form.failed) { %>
+        <div class="notice notice-error" role="alert">The message could not be sent right now. Please call or email me instead.</div>
+      <% } %>
+      <% if (form && form.errors) { %>
+        <div class="notice notice-error" role="alert">Please fix the highlighted fields.</div>
+      <% } %>
+
+      <form class="contact-form" method="POST" action="/contact" novalidate data-validate>
+        <div class="field">
+          <label for="name">Your name <span aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" placeholder="e.g. Rahim Ahmed" value="<%= v.name || '' %>" <%- aria('name') %>>
+          <%- err('name') %>
+        </div>
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="01XXX-XXXXXX" value="<%= v.phone || '' %>" <%- aria('phone') %>>
+          <%- err('phone') %>
+        </div>
+        <div class="field field-full">
+          <label for="email">Email <span aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@example.com" value="<%= v.email || '' %>" <%- aria('email') %>>
+          <%- err('email') %>
+        </div>
+        <div class="field field-full">
+          <label for="subject">Subject <span aria-hidden="true">*</span></label>
+          <input id="subject" name="subject" type="text" required minlength="2" maxlength="120" placeholder="e.g. New e-commerce website" value="<%= v.subject || '' %>" <%- aria('subject') %>>
+          <%- err('subject') %>
+        </div>
+        <div class="field field-full">
+          <label for="message">Message <span aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" rows="5" required minlength="10" maxlength="3000" placeholder="Tell me about your business, what you need and when you want it ready…" <%- aria('message') %>><%= v.message || '' %></textarea>
+          <%- err('message') %>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="website">Leave this empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="btn btn-primary btn-block field-full" type="submit">Send message <%- include('icon', { name: 'arrow-right' }) %></button>
+      </form>
+    </div>
+  </div>
+</section>
