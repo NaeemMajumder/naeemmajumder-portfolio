@@ -1,7 +1,7 @@
 const projects = require("../data/projects");
 const Message = require("../models/Message");
 const { contactSchema, check } = require("../validation/schemas");
-const { isDBReady } = require("../config/db");
+const { ensureDB } = require("../config/db");
 const ExpressError = require("../utils/ExpressError");
 
 const byCategory = (c) => projects.filter((p) => p.category === c);
@@ -54,7 +54,7 @@ exports.contact = async (req, res) => {
   // Bots fill the hidden "website" field. Pretend it worked and drop it.
   if (value.website) return res.redirect(303, "/?sent=1#contact");
 
-  if (errors || !isDBReady()) {
+  if (errors || !(await ensureDB())) {
     const data = homeData();
     data.form = { values: value, errors, sent: false, failed: !errors };
     return res.status(errors ? 400 : 503).render("pages/home", data);

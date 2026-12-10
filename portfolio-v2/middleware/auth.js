@@ -1,4 +1,4 @@
-const { isDBReady } = require("../config/db");
+const { ensureDB, dbError } = require("../config/db");
 
 // One-time messages shown after a redirect (stored in the admin session).
 function flash(req, res, next) {
@@ -15,12 +15,12 @@ function requireAdmin(req, res, next) {
   res.redirect("/admin/login");
 }
 
-function requireDB(req, res, next) {
-  if (isDBReady()) return next();
+async function requireDB(req, res, next) {
+  if (await ensureDB()) return next();
   res.status(503).render("pages/error", {
-    title: "Temporarily unavailable",
+    title: "Database not connected",
     statusCode: 503,
-    message: "The database is not connected right now. Please try again in a minute.",
+    message: dbError() || "The database is not connected right now. Please try again in a minute.",
   });
 }
 
